@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hover QR Link Preview | See where a QR code goes before you open it</title>
-  <meta name="description" content="A Chrome extension that shows the link inside a QR code when you hover on an image. Check the link, then open it with one click. No data collected.">
+  <title>Hover QR Link Preview: read the address before you open a QR link</title>
+  <meta name="description" content="A Chrome extension that shows the full web address inside a QR code image when you hover on it, and marks the part that decides where you land. No data collected.">
   <meta property="og:title" content="Hover QR Link Preview">
-  <meta property="og:description" content="See where a QR code goes before you open it.">
+  <meta property="og:description" content="Read the address before you open it.">
   <meta property="og:image" content="img/banner.png">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/icon32.png">
@@ -14,112 +14,123 @@
 </head>
 <body>
 
-<nav class="nav">
+<header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="img/icon128.png" alt=""><span>Hover QR Link Preview</span></a>
-    <ul>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#screens">Screenshots</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="privacy.html">Privacy</a></li>
-    </ul>
-    <!-- Put the Chrome Web Store address in the href below after the item is published. -->
-    <a class="btn small" href="#install" id="store-link">Add to Chrome</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <span class="kicker">Free Chrome extension</span>
-      <h1>See where a QR code goes <em>before you open it</em></h1>
-      <p>Hold the pointer on any image with a QR code. A card shows the link. Check it, then click once to open it.</p>
-      <div class="cta">
-        <a class="btn primary" href="#install">Add to Chrome</a>
-        <a class="btn ghost" href="#how">See how it works</a>
-      </div>
-      <div class="note">No account. No data collected. Decoding runs on your device.</div>
-    </div>
-    <div class="demo">
-      <div class="poster" id="poster" tabindex="0" aria-label="Demo QR code. Hover for a moment to see the link card.">
-        <img src="img/demo-qr.png" alt="Sample QR code">
-        <span class="tip">Try it: hover here</span>
-      </div>
-      <div class="bar"><i id="fill"></i></div>
-      <div class="card" id="card" role="status">
-        <div class="l">https://example.com/spring-street-food-festival/tickets</div>
-        <div class="r"><button class="p" id="open">Open</button><button class="c" id="copy">Copy</button><button class="x" id="close" aria-label="Dismiss" title="Dismiss">&#215;</button></div>
-      </div>
-      <small>This is a demo. The extension works on real web pages.</small>
-    </div>
+    <a class="brand" href="#top"><img src="img/icon128.png" alt=""><span>Hover QR Link Preview</span></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#bar">The address bar</a>
+      <a href="#faq">Questions</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <!-- After the item is published, set the href below to the Chrome Web Store address. -->
+    <a class="btn small" href="#install">Add to Chrome</a>
   </div>
 </header>
 
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Read the address before you open it.</h1>
+      <p class="sub">Hold your pointer on an image with a QR code. The extension shows the full web address and marks the part that decides where you land.</p>
+      <div class="cta">
+        <a class="btn" href="#install">Add to Chrome</a>
+        <a href="#how">See how it works</a>
+      </div>
+      <p class="fine">Free. No account. Nothing leaves your computer.</p>
+    </div>
+
+    <div class="demo">
+      <div class="poster" id="poster" tabindex="0" aria-label="Demo QR code. Hold the pointer here for one second to see the address bar.">
+        <img src="img/demo-qr.png" alt="Sample QR code">
+      </div>
+      <p class="hint">Try it: hold your pointer on the code.</p>
+      <div class="fill"><i id="fill"></i></div>
+      <div class="bar-slot">
+        <div class="bar" id="bar" role="status">
+          <div class="l">https://my-bank-secure-login.<span class="mk">example.com</span>/verify?id=48213</div>
+          <div class="r"><button class="p" id="open">Open</button><button class="c" id="copy">Copy</button><button class="x" id="close" aria-label="Dismiss" title="Dismiss">&#215;</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <section id="how">
   <div class="wrap">
-    <h2>Three steps. No phone needed.</h2>
-    <p class="lead">You see the real address first. You decide if you want to open it.</p>
-    <div class="steps">
-      <div class="step"><b class="n">1</b><h3>Hover</h3><p>Hold the pointer on an image with a QR code for about 1 second.</p></div>
-      <div class="step"><b class="n">2</b><h3>Read</h3><p>A card shows the full link. Check the address for look-alike names and strange endings.</p></div>
-      <div class="step"><b class="n">3</b><h3>Open or copy</h3><p>Click <strong>Open link</strong> to open a new tab. Click <strong>Copy</strong> to copy the link.</p></div>
+    <h2>Check first. Open second.</h2>
+    <p class="lead">The wait is one second, so the bar stays away while you move the pointer across a page.</p>
+    <ol class="steps">
+      <li><div><h3>Hold the pointer on the image</h3><p>Any image with a QR code works. The extension scans only that one image.</p></div></li>
+      <li><div><h3>Read the marked address</h3><p>An outline shows which code it read. A bar shows the full address with the real site highlighted.</p></div></li>
+      <li><div><h3>Open it or leave it</h3><p>Click Open for a new tab. Click Copy to copy the address. Click the cross or press Escape to close the bar.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="bar">
+  <div class="wrap">
+    <h2>One part of the address matters most.</h2>
+    <p class="lead">Anyone can put a bank's name at the start of an address. The highlighted part is the site that you will reach.</p>
+    <div class="anatomy">https://my-bank-secure-login.<span class="mk">example.com</span>/verify?id=48213</div>
+    <div class="notes">
+      <div><h3>Gray before the highlight</h3><p>The sender chose this part. It can say anything, so do not trust the name.</p></div>
+      <div><h3>The highlight</h3><p>This is the registered site. If it is not the site that you expect, close the bar.</p></div>
+      <div><h3>Gray after the highlight</h3><p>These are pages inside that site. A name before an @ sign is struck through, because browsers ignore it.</p></div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="features">
+<section>
   <div class="wrap">
-    <h2>Built to stay out of your way</h2>
-    <p class="lead">The extension does work only when you ask for it.</p>
-    <div class="features">
-      <div class="feat"><h3>Scans one image</h3><p>It reads only the image under the pointer. It does not scan whole pages, so pages stay fast.</p></div>
-      <div class="feat"><h3>Shows the full link</h3><p>You see the whole address before you open it. This helps you spot a bad link.</p></div>
-      <div class="feat"><h3>Safe by default</h3><p>A link opens only when you click Open link. The extension never opens <code>javascript:</code> links.</p></div>
-      <div class="feat"><h3>Reads many images</h3><p>PNG, JPEG and SVG. Inverted, low-contrast and logo QR codes. Images from other sites, in frames, and images that load late.</p></div>
-      <div class="feat"><h3>Any QR content</h3><p>Wi-Fi codes and plain text show in the card too. Copy works for all of them.</p></div>
-      <div class="feat"><h3>Nothing to set up</h3><p>It works right after you add it. No account, no settings, no sign-in.</p></div>
-    </div>
+    <h2>What it does</h2>
+    <p class="lead">It does a few things and does them only when you ask.</p>
+    <ul class="list">
+      <li><b>Scans one image</b>Only the image under your pointer. Pages stay fast.</li>
+      <li><b>Never opens a link by itself</b>A link opens only when you click Open. It never opens javascript: addresses.</li>
+      <li><b>Reads hard images</b>PNG, JPEG and SVG. Inverted codes, codes with a logo, images from other sites, and images in frames.</li>
+      <li><b>Shows any QR text</b>Wi-Fi codes and plain text appear in the bar too, with a Copy button.</li>
+      <li><b>Needs no setup</b>It works after you add it. No account, no settings, no sign-in.</li>
+    </ul>
   </div>
 </section>
 
 <section id="screens">
   <div class="wrap">
-    <h2>See it in use</h2>
-    <p class="lead">Real screenshots from the extension.</p>
+    <h2>In use</h2>
+    <p class="lead">Screenshots from the extension.</p>
     <div class="shots">
-      <figure><img src="img/1-hover-shows-link.png" alt="A card shows the link under a QR code on a poster" loading="lazy"><figcaption>Hover on a QR code to see its link.</figcaption></figure>
-      <figure><img src="img/2-spot-suspicious-links.png" alt="A card shows a look-alike address under a fake parking notice" loading="lazy"><figcaption>Spot a suspicious link before you open it.</figcaption></figure>
-      <figure><img src="img/3-reads-any-qr-content.png" alt="A card shows Wi-Fi text from a QR code" loading="lazy"><figcaption>Reads any QR content, not only links.</figcaption></figure>
+      <figure><img src="img/1-hover-shows-link.png" alt="An outline around a QR code on a poster, with the address bar below it" loading="lazy"><figcaption>An outline marks the code. The bar shows the address.</figcaption></figure>
+      <figure><img src="img/2-spot-suspicious-links.png" alt="A fake parking notice with a QR code. The bar highlights the real domain of a look-alike address" loading="lazy"><figcaption>The highlight shows the real site behind a look-alike name.</figcaption></figure>
+      <figure><img src="img/3-reads-any-qr-content.png" alt="A Wi-Fi QR code with the decoded text in the bar" loading="lazy"><figcaption>Other QR text shows too, with a Copy button.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="privacy-strip">
+<section class="dark">
   <div class="wrap">
-    <h2>Private by design</h2>
+    <h2>Nothing leaves your computer.</h2>
     <p class="lead">The extension collects no data.</p>
     <ul>
-      <li>QR codes are decoded on your device.</li>
-      <li>No analytics, no ads, no tracking.</li>
-      <li>The extension saves nothing on your device or anywhere else.</li>
+      <li>It decodes QR codes on your device.</li>
+      <li>It has no analytics, no ads, and no tracking.</li>
+      <li>It saves nothing, anywhere.</li>
       <li>All code is in the package. It loads no code from the internet.</li>
     </ul>
-    <a class="btn primary" href="privacy.html">Read the privacy policy</a>
+    <a class="btn" href="privacy.html">Read the privacy policy</a>
   </div>
 </section>
 
 <section class="install" id="install">
   <div class="wrap">
     <h2>Add it to Chrome</h2>
-    <p class="lead">Works in Chrome on Windows, macOS and Linux. It also works in other Chromium browsers.</p>
-    <!-- After publishing, replace this block with a button that links to the Chrome Web Store item. -->
-    <div class="box">
-      <strong>Chrome Web Store:</strong> coming soon.
-    </div>
+    <p class="lead">It works in Chrome on Windows, macOS and Linux, and in other Chromium browsers.</p>
+    <!-- After publishing, replace this box with a button that links to the Chrome Web Store item. -->
+    <p class="soon"><strong>Chrome Web Store:</strong> coming soon.</p>
     <h3>Install now from the source files</h3>
     <ol>
-      <li>Download the extension folder.</li>
+      <li>Download the <code>extension</code> folder.</li>
       <li>Open <code>chrome://extensions</code> in Chrome.</li>
       <li>Turn on <strong>Developer mode</strong>.</li>
       <li>Click <strong>Load unpacked</strong> and select the folder.</li>
@@ -127,22 +138,23 @@
   </div>
 </section>
 
-<section class="alt" id="faq">
+<section id="faq">
   <div class="wrap">
     <h2>Questions</h2>
     <details><summary>Does it send my images or links anywhere?</summary><p>No. The extension decodes the QR code on your device. It sends nothing to any server.</p></details>
     <details><summary>Why does it need access to all sites?</summary><p>QR codes can be on any page, and many images come from other sites. The extension needs this access to read the image that you hover on. It does not read page text, forms, or cookies.</p></details>
-    <details><summary>Why does no card appear?</summary><p>Check these points: you held the pointer on the image for about 1 second; the image is at least 40 px wide and tall; no page layer covers the image; the image is an image element and not a CSS background or a canvas drawing. After you install or update the extension, reload open tabs once.</p></details>
+    <details><summary>Why does no bar appear?</summary><p>Check these points: you held the pointer on the image for about 1 second; the image is at least 40 px wide and tall; no page layer covers the image; the image is an image element and not a CSS background or a canvas drawing. After you install or update the extension, reload open tabs once.</p></details>
+    <details><summary>Does the highlight prove that a site is safe?</summary><p>No. It shows which site the address leads to. It does not check if that site is safe. Read the highlighted name and decide if you expect it.</p></details>
     <details><summary>Does it work on a phone?</summary><p>No. It is a desktop Chrome extension. A phone camera app already reads QR codes.</p></details>
-    <details><summary>Can I trust the link in the card?</summary><p>The card shows exactly what the QR code holds. It does not check if the site is safe. Read the address before you click Open link.</p></details>
     <details><summary>How long do I hold the pointer?</summary><p>About 1 second. The short wait stops a scan while you move the pointer across a page.</p></details>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
     <span>&copy; 2026 Hover QR Link Preview</span>
-    <span><a href="privacy.html">Privacy policy</a> &middot; Contact: [your contact email]</span>
+    <span><a href="privacy.html">Privacy policy</a> and contact: [your contact email]</span>
   </div>
 </footer>
 

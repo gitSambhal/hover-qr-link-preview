@@ -35,12 +35,47 @@
     clearTimeout(hideTimer);
   }
 
+  // Split a web address into the parts a person must read:
+  // the registered domain decides where the link goes, so it gets the highlight.
+  const SECOND_LEVEL = ["co", "com", "org", "net", "gov", "edu", "ac", "or", "ne", "go"];
+  function addressParts(text) {
+    let u;
+    try {
+      u = new URL(toUrl(text));
+    } catch (_) {
+      return null;
+    }
+    const host = u.hostname;
+    let sub = "";
+    let domain = host;
+    const isIp = /^\[.*\]$/.test(host) || /^\d+(\.\d+){3}$/.test(host);
+    const labels = host.split(".");
+    if (!isIp && labels.length > 2) {
+      let n = 2;
+      if (labels[labels.length - 1].length === 2 && SECOND_LEVEL.includes(labels[labels.length - 2])) n = 3;
+      if (labels.length > n) {
+        domain = labels.slice(-n).join(".");
+        sub = labels.slice(0, -n).join(".") + ".";
+      }
+    }
+    let rest = u.pathname + u.search + u.hash;
+    if (rest === "/") rest = "";
+    return {
+      scheme: u.protocol + "//",
+      user: u.username ? u.username + (u.password ? ":" + u.password : "") + "@" : "",
+      sub,
+      domain,
+      port: u.port ? ":" + u.port : "",
+      rest,
+    };
+  }
+
   function showCard(img, text) {
     removeCard();
     const web = isWebLink(text);
     const r = img.getBoundingClientRect();
 
-    // Outline: sits 5 px outside the image, so the QR pattern stays visible.
+    // Outline: black line with a white ring, 5 px outside the image. The QR pattern stays visible.
     const outline = document.createElement("div");
     outline.id = "qr-peek-outline";
     outline.style.cssText =
@@ -49,13 +84,13 @@
     const oroot = outline.attachShadow({ mode: "closed" });
     const ostyle = document.createElement("style");
     ostyle.textContent =
-      ".o{box-sizing:border-box;width:100%;height:100%;border:2px solid #4f46e5;border-radius:10px;" +
-      "box-shadow:0 0 0 1px #fff,0 0 0 3px rgba(79,70,229,.25)}";
+      ".o{box-sizing:border-box;width:100%;height:100%;border:2px solid #000;border-radius:4px;" +
+      "box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff}";
     const obox = document.createElement("div");
     obox.className = "o";
     oroot.append(ostyle, obox);
 
-    // Bar: the full link, then Open, Copy and Dismiss.
+    // Bar: the address, then Open, Copy and Dismiss.
     const host = document.createElement("div");
     host.id = "qr-peek-card";
     host.dataset.kind = web ? "link" : "text"; // read by the test runner
@@ -64,30 +99,58 @@
     const root = host.attachShadow({ mode: "closed" });
     const style = document.createElement("style");
     style.textContent = `
-      .bar{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-width:300px;max-width:460px;
-        padding:8px 10px 8px 12px;font:13px/1.35 system-ui,sans-serif;background:#1e1b4b;color:#fff;
-        border-left:4px solid #fbbf24;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-      .link{flex:1;min-width:0;word-break:break-all}
-      .tag{display:inline-block;margin-right:6px;padding:0 6px;border-radius:4px;background:#312e81;
-        color:#c7d2fe;font-size:10px;font-weight:700;letter-spacing:.4px;vertical-align:1px}
+      .bar{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-width:300px;max-width:480px;
+        padding:9px 10px 9px 12px;background:#000;color:#fff;border:1px solid #3f3f46;border-radius:4px;
+        box-shadow:0 8px 24px rgba(0,0,0,.35);font:13px/1.4 system-ui,-apple-system,"Helvetica Neue",sans-serif}
+      .link{flex:1;min-width:0;word-break:break-all;color:#a1a1aa;
+        font:12.5px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+      .link .d{display:inline-block;word-break:keep-all;background:#ffe14d;color:#000;font-weight:700;padding:1px 3px;border-radius:2px}
+      .link .u{text-decoration:line-through}
+      .tag{display:inline-block;margin-right:7px;padding:0 5px;border:1px solid #52525b;border-radius:2px;
+        color:#d4d4d8;font:11px/1.5 system-ui,sans-serif}
+      .plain{color:#fff}
       .btns{display:flex;gap:6px;flex:none}
-      button{font:inherit;border:0;border-radius:6px;height:28px;padding:0;cursor:pointer;background:#3730a3;color:#fff}
-      button:hover{filter:brightness(1.15)}
-      .open{width:56px;background:#4f46e5;font-weight:600}
+      button{font:inherit;font-weight:600;height:28px;padding:0;cursor:pointer;border-radius:4px;border:1px solid #52525b;
+        background:transparent;color:#fff}
+      button:hover{border-color:#fff}
+      button:focus-visible{outline:2px solid #ffe14d;outline-offset:1px}
+      .open{width:56px;background:#fff;color:#000;border-color:#fff}
+      .open:hover{background:#ffe14d;border-color:#ffe14d}
       .copy{width:52px}
-      .x{width:30px;font-size:18px;line-height:1;background:transparent;color:#c7d2fe}
+      .x{width:30px;font-size:18px;line-height:1;border-color:transparent;color:#a1a1aa}
+      .x:hover{color:#fff;border-color:transparent}
     `;
     const bar = document.createElement("div");
     bar.className = "bar";
     const link = document.createElement("div");
     link.className = "link";
-    if (!web) {
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = "TEXT";
-      link.append(tag);
+    const parts = web ? addressParts(text) : null;
+    if (parts) {
+      const add = (cls, t) => {
+        if (!t) return;
+        const el = document.createElement("span");
+        if (cls) el.className = cls;
+        el.textContent = t;
+        link.append(el);
+      };
+      add("", parts.scheme);
+      add("u", parts.user);
+      add("", parts.sub);
+      add("d", parts.domain);
+      add("", parts.port);
+      add("", parts.rest);
+    } else {
+      if (!web) {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "text";
+        link.append(tag);
+      }
+      const t = document.createElement("span");
+      t.className = "plain";
+      t.textContent = text;
+      link.append(t);
     }
-    link.append(text);
     const btns = document.createElement("div");
     btns.className = "btns";
     if (web) {

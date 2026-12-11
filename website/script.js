@@ -1,7 +1,7 @@
 // Demo only. This imitates the extension so visitors can try the idea in the page.
 (() => {
   const poster = document.getElementById("poster");
-  const card = document.getElementById("card");
+  const bar = document.getElementById("bar");
   const fill = document.getElementById("fill");
   const copy = document.getElementById("copy");
   const open = document.getElementById("open");
@@ -9,13 +9,13 @@
   let timer = null;
   let raf = null;
 
-  function showCard() {
-    card.classList.add("show");
+  function showBar() {
+    bar.classList.add("show");
     poster.classList.add("found");
   }
 
-  function hideCard() {
-    card.classList.remove("show");
+  function hideBar() {
+    bar.classList.remove("show");
     poster.classList.remove("found");
   }
 
@@ -33,26 +33,29 @@
       if (now - t0 < DWELL) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    timer = setTimeout(showCard, DWELL);
+    timer = setTimeout(showBar, DWELL);
   }
 
   function stop() {
     reset();
     setTimeout(() => {
-      if (!card.matches(":hover")) hideCard();
+      if (!bar.matches(":hover")) hideBar();
     }, 400);
   }
 
   poster.addEventListener("mouseenter", start);
   poster.addEventListener("mouseleave", stop);
-  card.addEventListener("mouseleave", hideCard);
   poster.addEventListener("focus", start);
   poster.addEventListener("blur", stop);
-  // Touch screens: tap to show the card
-  poster.addEventListener("click", showCard);
-  document.getElementById("close").addEventListener("click", hideCard);
+  bar.addEventListener("mouseleave", hideBar);
+  // Touch screens: tap to show the bar
+  poster.addEventListener("click", showBar);
+  document.getElementById("close").addEventListener("click", hideBar);
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") hideBar();
+  });
   copy.addEventListener("click", () => {
-    navigator.clipboard.writeText("https://example.com/spring-street-food-festival/tickets").then(() => {
+    navigator.clipboard.writeText("https://my-bank-secure-login.example.com/verify?id=48213").then(() => {
       copy.textContent = "Copied";
       setTimeout(() => (copy.textContent = "Copy"), 1500);
     });

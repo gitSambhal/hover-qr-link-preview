@@ -30,8 +30,10 @@ See the link behind a QR code before you open it.
 ## Brand
 
 - Name: Hover QR Link Preview
-- Tagline: See the link before you open it
-- Colors: indigo `#4F46E5`, deep indigo `#1E1B4B`, amber `#FBBF24`
+- Tagline: Read the address before you open it
+- Colors: black `#000000`, white `#FFFFFF`, gray `#A1A1AA`, highlighter yellow `#FFE14D`
+- Type: system sans for text, system monospace for web addresses. One corner radius, 4 px.
+- Idea: the registered domain in an address gets a highlighter mark. Everything else stays gray.
 - Icon source: `extension/icons/icon.svg`. Make the PNG files with `rsvg-convert -w <size> -h <size> extension/icons/icon.svg -o extension/icons/icon<size>.png`.
 
 ## Test page and tests
