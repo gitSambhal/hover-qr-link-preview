@@ -1,3 +1,4 @@
+// Checks the timing and the card behavior: wait time, close button, leave early, scroll.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import os from "node:os";
@@ -14,7 +15,6 @@ const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.t
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, "--headless=new"],
   viewport: { width: 1280, height: 900 },
 });
-let sw = ctx.serviceWorkers()[0] || (await ctx.waitForEvent("serviceworker"));
 const page = await ctx.newPage();
 await page.goto("http://localhost:5180/");
 await page.waitForTimeout(1500);
@@ -28,40 +28,31 @@ const hover = async () => {
 const has = async () => !!(await page.$("#qr-peek-card"));
 const out = [];
 
-// 1. dwell 2 s: no card at 1.2 s, card by 3.5 s
-await sw.evaluate(() => chrome.storage.sync.set({ dwellSec: 2 }));
+// 1. wait time is about 1 second: no card at 0.5 s, card by 2.5 s
 await hover();
-await page.waitForTimeout(1200);
-out.push(["dwell 2s: no card at 1.2s", !(await has())]);
-await page.waitForTimeout(2300);
-out.push(["dwell 2s: card by 3.5s", await has()]);
+await page.waitForTimeout(500);
+out.push(["no card at 0.5 s", !(await has())]);
+await page.waitForTimeout(2000);
+out.push(["card by 2.5 s", await has()]);
 
-// 2. close button (top right of card), card does not return while pointer stays
+// 2. close button (top right of the card)
 const cb = await (await page.$("#qr-peek-card")).boundingBox();
 await page.mouse.click(cb.x + cb.width - 14, cb.y + 14);
 await page.waitForTimeout(300);
 out.push(["close button removes card", !(await has())]);
 
-// 3. dwell 0.5 s applies at once (no reload)
-await sw.evaluate(() => chrome.storage.sync.set({ dwellSec: 0.5 }));
-await hover();
-await page.waitForTimeout(1800);
-out.push(["dwell 0.5s: card by 1.8s", await has()]);
-
-// 4. moving off before the dwell ends: no scan
-await sw.evaluate(() => chrome.storage.sync.set({ dwellSec: 2 }));
+// 3. leave before the wait ends: no scan
 await page.mouse.move(2, 2);
 await page.waitForTimeout(800);
 await page.mouse.move(b.x + 100, b.y + 100, { steps: 3 });
-await page.waitForTimeout(800);
+await page.waitForTimeout(400);
 await page.mouse.move(2, 2);
-await page.waitForTimeout(2500);
-out.push(["leave before dwell: no card", !(await has())]);
+await page.waitForTimeout(2000);
+out.push(["leave before wait: no card", !(await has())]);
 
-// 5. scroll closes the card
-await sw.evaluate(() => chrome.storage.sync.set({ dwellSec: 0.5 }));
+// 4. scroll closes the card
 await hover();
-await page.waitForTimeout(1500);
+await page.waitForTimeout(2200);
 await page.mouse.wheel(0, 200);
 await page.waitForTimeout(400);
 out.push(["scroll closes card", !(await has())]);

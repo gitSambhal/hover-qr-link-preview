@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const EXT = path.join(ROOT, "extension");
-const DWELL = 0.5;
+const DWELL = 1; // the extension waits 1 second
 
 const server = spawn("node", ["server.js"], { cwd: path.join(ROOT, "test-page"), stdio: "ignore" });
 await new Promise((r) => setTimeout(r, 800));
@@ -21,7 +21,6 @@ const ctx = await chromium.launchPersistentContext(userDir, {
 
 let sw = ctx.serviceWorkers()[0];
 if (!sw) sw = await ctx.waitForEvent("serviceworker", { timeout: 10000 });
-await sw.evaluate((s) => chrome.storage.sync.set({ dwellSec: s }), DWELL);
 
 const page = await ctx.newPage();
 const errors = [];

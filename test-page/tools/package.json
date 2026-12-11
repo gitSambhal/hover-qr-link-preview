@@ -5,7 +5,7 @@
   "scripts": {
     "images": "node gen-images.mjs ../img",
     "test": "node run-all.mjs",
-    "test:settings": "node run-settings.mjs"
+    "test:behavior": "node run-behavior.mjs"
   },
   "dependencies": {
     "playwright": "^1.50.0",

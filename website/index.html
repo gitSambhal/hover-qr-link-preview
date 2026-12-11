@@ -62,7 +62,7 @@
     <h2>Three steps. No phone needed.</h2>
     <p class="lead">You see the real address first. You decide if you want to open it.</p>
     <div class="steps">
-      <div class="step"><b class="n">1</b><h3>Hover</h3><p>Hold the pointer on an image with a QR code. The default wait is 3 seconds. You can change it.</p></div>
+      <div class="step"><b class="n">1</b><h3>Hover</h3><p>Hold the pointer on an image with a QR code for about 1 second.</p></div>
       <div class="step"><b class="n">2</b><h3>Read</h3><p>A card shows the full link. Check the address for look-alike names and strange endings.</p></div>
       <div class="step"><b class="n">3</b><h3>Open or copy</h3><p>Click <strong>Open link</strong> to open a new tab. Click <strong>Copy</strong> to copy the link.</p></div>
     </div>
@@ -79,7 +79,7 @@
       <div class="feat"><h3>Safe by default</h3><p>A link opens only when you click Open link. The extension never opens <code>javascript:</code> links.</p></div>
       <div class="feat"><h3>Reads many images</h3><p>PNG, JPEG and SVG. Inverted, low-contrast and logo QR codes. Images from other sites, in frames, and images that load late.</p></div>
       <div class="feat"><h3>Any QR content</h3><p>Wi-Fi codes and plain text show in the card too. Copy works for all of them.</p></div>
-      <div class="feat"><h3>Your hover time</h3><p>Set the wait from 0.5 to 10 seconds in the toolbar popup. A change applies at once.</p></div>
+      <div class="feat"><h3>Nothing to set up</h3><p>It works right after you add it. No account, no settings, no sign-in.</p></div>
     </div>
   </div>
 </section>
@@ -92,7 +92,6 @@
       <figure><img src="img/1-hover-shows-link.png" alt="A card shows the link under a QR code on a poster" loading="lazy"><figcaption>Hover on a QR code to see its link.</figcaption></figure>
       <figure><img src="img/2-spot-suspicious-links.png" alt="A card shows a look-alike address under a fake parking notice" loading="lazy"><figcaption>Spot a suspicious link before you open it.</figcaption></figure>
       <figure><img src="img/3-reads-any-qr-content.png" alt="A card shows Wi-Fi text from a QR code" loading="lazy"><figcaption>Reads any QR content, not only links.</figcaption></figure>
-      <figure><img src="img/4-set-your-hover-time.png" alt="The settings popup with a hover time slider" loading="lazy"><figcaption>Set your own hover time.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -104,7 +103,7 @@
     <ul>
       <li>QR codes are decoded on your device.</li>
       <li>No analytics, no ads, no tracking.</li>
-      <li>The only saved item is your hover time setting.</li>
+      <li>The extension saves nothing on your device or anywhere else.</li>
       <li>All code is in the package. It loads no code from the internet.</li>
     </ul>
     <a class="btn primary" href="privacy.html">Read the privacy policy</a>
@@ -134,10 +133,10 @@
     <h2>Questions</h2>
     <details><summary>Does it send my images or links anywhere?</summary><p>No. The extension decodes the QR code on your device. It sends nothing to any server.</p></details>
     <details><summary>Why does it need access to all sites?</summary><p>QR codes can be on any page, and many images come from other sites. The extension needs this access to read the image that you hover on. It does not read page text, forms, or cookies.</p></details>
-    <details><summary>Why does no card appear?</summary><p>Check these points: you held the pointer for the full hover time; the image is at least 40 px wide and tall; no page layer covers the image; the image is an image element and not a CSS background or a canvas drawing. After you install or update the extension, reload open tabs once.</p></details>
+    <details><summary>Why does no card appear?</summary><p>Check these points: you held the pointer on the image for about 1 second; the image is at least 40 px wide and tall; no page layer covers the image; the image is an image element and not a CSS background or a canvas drawing. After you install or update the extension, reload open tabs once.</p></details>
     <details><summary>Does it work on a phone?</summary><p>No. It is a desktop Chrome extension. A phone camera app already reads QR codes.</p></details>
     <details><summary>Can I trust the link in the card?</summary><p>The card shows exactly what the QR code holds. It does not check if the site is safe. Read the address before you click Open link.</p></details>
-    <details><summary>How do I change the hover time?</summary><p>Click the extension icon in the Chrome toolbar and move the slider. The range is 0.5 to 10 seconds.</p></details>
+    <details><summary>How long do I hold the pointer?</summary><p>About 1 second. The short wait stops a scan while you move the pointer across a page.</p></details>
   </div>
 </section>
 

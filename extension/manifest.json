@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Hover QR Link Preview",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "See the link behind any QR code. Hover on an image, read the link, open it with one click.",
   "icons": {
     "16": "icons/icon16.png",
@@ -9,10 +9,8 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage"],
   "action": {
     "default_title": "Hover QR Link Preview",
-    "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png"

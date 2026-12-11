@@ -1,11 +1,5 @@
 (() => {
-  let dwellMs = 3000; // changed from the toolbar popup
-  chrome.storage.sync.get({ dwellSec: 3 }, ({ dwellSec }) => {
-    dwellMs = dwellSec * 1000;
-  });
-  chrome.storage.onChanged.addListener((changes) => {
-    if (changes.dwellSec) dwellMs = changes.dwellSec.newValue * 1000;
-  });
+  const DWELL_MS = 1000; // how long the pointer must rest on an image
   const MIN_SIZE = 40;
   const HIDE_MS = 400;
 
@@ -218,12 +212,7 @@
     clearTimeout(dwellTimer);
     const r = img.getBoundingClientRect();
     if (r.width < MIN_SIZE || r.height < MIN_SIZE) return;
-    // Read the saved value on every hover, so a slider change applies at once.
-    chrome.storage.sync.get({ dwellSec: dwellMs / 1000 }, ({ dwellSec }) => {
-      if (current !== img) return; // pointer already left
-      clearTimeout(dwellTimer);
-      dwellTimer = setTimeout(() => scan(img), dwellSec * 1000);
-    });
+    dwellTimer = setTimeout(() => scan(img), DWELL_MS);
   }
 
   document.addEventListener(

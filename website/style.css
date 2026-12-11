@@ -75,6 +75,7 @@ section h2 { font-size: 36px; line-height: 1.15; margin: 0 0 10px; color: var(--
 .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .shots figure { margin: 0; }
 .shots img { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(49, 46, 129, .15); }
+.shots figure:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: 548px; justify-self: center; }
 .shots figcaption { margin-top: 8px; color: var(--muted); font-size: 15px; }
 .privacy-strip { background: var(--deep); color: #fff; }
 .privacy-strip h2 { color: #fff; }

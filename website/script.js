@@ -5,7 +5,7 @@
   const fill = document.getElementById("fill");
   const copy = document.getElementById("copy");
   const open = document.getElementById("open");
-  const DWELL = 1500;
+  const DWELL = 1000;
   let timer = null;
   let raf = null;
 

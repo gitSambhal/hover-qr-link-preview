@@ -12,10 +12,8 @@ See the link behind a QR code before you open it.
 ## Use
 
 1. Hold the pointer on an image that has a QR code.
-2. After the hover time, a card shows the decoded link.
+2. After about 1 second, a card shows the decoded link.
 3. Click **Open link** to open it in a new tab. Click **Copy** to copy it.
-
-Click the toolbar icon to set the hover time (0.5 to 10 seconds).
 
 ## Install
 
@@ -39,7 +37,7 @@ Click the toolbar icon to set the hover time (0.5 to 10 seconds).
 ## Test page and tests
 
 - Manual: run `node test-page/server.js`, open `http://localhost:5180/`, and hover on each case. Each case shows the expected result.
-- Automated: in `test-page/tools`, run `pnpm install`, `pnpm exec playwright install chromium`, then `pnpm test` (34 checks) and `pnpm test:settings` (hover time, close button, scroll).
+- Automated: in `test-page/tools`, run `pnpm install`, `pnpm exec playwright install chromium`, then `pnpm test` (34 checks) and `pnpm test:behavior` (wait time, close button, scroll).
 - Make the test images again with `pnpm images`.
 
 ## Make the store package
