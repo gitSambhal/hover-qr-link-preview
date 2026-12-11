@@ -88,9 +88,17 @@ const cardBox = await (await page.$("#qr-peek-card")).boundingBox();
 const inView = cardBox.x >= 0 && cardBox.y >= 0 && cardBox.x + cardBox.width <= 1280 && cardBox.y + cardBox.height <= 900;
 results.push({ title: "Card stays inside the window", want: "inside", got: inView ? "inside" : JSON.stringify(cardBox), pass: inView });
 
-// click the Open button: shadow is closed, so click by position (first button in the row)
+// The outline is drawn around the image
+const outlineBox = await (await page.$("#qr-peek-outline")).boundingBox();
+const imgBox = await first.boundingBox();
+const outlined = Math.abs(outlineBox.x - (imgBox.x - 5)) < 2 && Math.abs(outlineBox.width - (imgBox.width + 10)) < 2;
+results.push({ title: "Outline is drawn around the QR image", want: "outline 5 px outside", got: outlined ? "outline 5 px outside" : JSON.stringify(outlineBox), pass: outlined });
+
+// click the Open button: shadow is closed, so click by position.
+// Bar layout from the right edge: 10 px padding, Dismiss 30, gap 6, Copy 52, gap 6, Open 56.
+
 const popupP = ctx.waitForEvent("page", { timeout: 4000 }).catch(() => null);
-await page.mouse.click(cardBox.x + 40, cardBox.y + cardBox.height - 22);
+await page.mouse.click(cardBox.x + cardBox.width - 132, cardBox.y + cardBox.height / 2);
 const popup = await popupP;
 results.push({
   title: "Open link click opens a tab",

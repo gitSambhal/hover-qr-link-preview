@@ -35,11 +35,11 @@ out.push(["no card at 0.5 s", !(await has())]);
 await page.waitForTimeout(2000);
 out.push(["card by 2.5 s", await has()]);
 
-// 2. close button (top right of the card)
+// 2. Dismiss button (right end of the bar: 10 px padding, 30 px wide)
 const cb = await (await page.$("#qr-peek-card")).boundingBox();
-await page.mouse.click(cb.x + cb.width - 14, cb.y + 14);
+await page.mouse.click(cb.x + cb.width - 25, cb.y + cb.height / 2);
 await page.waitForTimeout(300);
-out.push(["close button removes card", !(await has())]);
+out.push(["Dismiss button removes card", !(await has())]);
 
 // 3. leave before the wait ends: no scan
 await page.mouse.move(2, 2);
@@ -50,7 +50,14 @@ await page.mouse.move(2, 2);
 await page.waitForTimeout(2000);
 out.push(["leave before wait: no card", !(await has())]);
 
-// 4. scroll closes the card
+// 4. Escape closes the card, and the outline goes too
+await hover();
+await page.waitForTimeout(2200);
+await page.keyboard.press("Escape");
+await page.waitForTimeout(300);
+out.push(["Escape closes card and outline", !(await has()) && !(await page.$("#qr-peek-outline"))]);
+
+// 5. scroll closes the card
 await hover();
 await page.waitForTimeout(2200);
 await page.mouse.wheel(0, 200);

@@ -37,7 +37,7 @@ See the link behind a QR code before you open it.
 ## Test page and tests
 
 - Manual: run `node test-page/server.js`, open `http://localhost:5180/`, and hover on each case. Each case shows the expected result.
-- Automated: in `test-page/tools`, run `pnpm install`, `pnpm exec playwright install chromium`, then `pnpm test` (34 checks) and `pnpm test:behavior` (wait time, close button, scroll).
+- Automated: in `test-page/tools`, run `pnpm install`, `pnpm exec playwright install chromium`, then `pnpm test` (35 checks) and `pnpm test:behavior` (wait time, close button, scroll).
 - Make the test images again with `pnpm images`.
 
 ## Make the store package

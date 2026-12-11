@@ -9,6 +9,16 @@
   let timer = null;
   let raf = null;
 
+  function showCard() {
+    card.classList.add("show");
+    poster.classList.add("found");
+  }
+
+  function hideCard() {
+    card.classList.remove("show");
+    poster.classList.remove("found");
+  }
+
   function reset() {
     clearTimeout(timer);
     cancelAnimationFrame(raf);
@@ -23,24 +33,24 @@
       if (now - t0 < DWELL) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    timer = setTimeout(() => card.classList.add("show"), DWELL);
+    timer = setTimeout(showCard, DWELL);
   }
 
   function stop() {
     reset();
     setTimeout(() => {
-      if (!card.matches(":hover")) card.classList.remove("show");
+      if (!card.matches(":hover")) hideCard();
     }, 400);
   }
 
   poster.addEventListener("mouseenter", start);
   poster.addEventListener("mouseleave", stop);
-  card.addEventListener("mouseleave", () => card.classList.remove("show"));
+  card.addEventListener("mouseleave", hideCard);
   poster.addEventListener("focus", start);
   poster.addEventListener("blur", stop);
   // Touch screens: tap to show the card
-  poster.addEventListener("click", () => card.classList.add("show"));
-  document.getElementById("close").addEventListener("click", () => card.classList.remove("show"));
+  poster.addEventListener("click", showCard);
+  document.getElementById("close").addEventListener("click", hideCard);
   copy.addEventListener("click", () => {
     navigator.clipboard.writeText("https://example.com/spring-street-food-festival/tickets").then(() => {
       copy.textContent = "Copied";
@@ -48,7 +58,7 @@
     });
   });
   open.addEventListener("click", () => {
-    open.textContent = "Demo only";
-    setTimeout(() => (open.textContent = "Open link"), 1500);
+    open.textContent = "Demo";
+    setTimeout(() => (open.textContent = "Open"), 1500);
   });
 })();

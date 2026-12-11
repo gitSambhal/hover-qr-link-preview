@@ -7,7 +7,7 @@
   let current = null; // img under the pointer
   let dwellTimer = null;
   let hideTimer = null;
-  let card = null; // { host, img }
+  let card = null; // { host, outline, img }
 
   function isWebLink(t) {
     return /^(https?:\/\/|www\.)/i.test(t.trim());
@@ -19,7 +19,10 @@
   }
 
   function removeCard() {
-    if (card) card.host.remove();
+    if (card) {
+      card.host.remove();
+      card.outline.remove();
+    }
     card = null;
   }
 
@@ -34,87 +37,102 @@
 
   function showCard(img, text) {
     removeCard();
+    const web = isWebLink(text);
+    const r = img.getBoundingClientRect();
+
+    // Outline: sits 5 px outside the image, so the QR pattern stays visible.
+    const outline = document.createElement("div");
+    outline.id = "qr-peek-outline";
+    outline.style.cssText =
+      "position:fixed;z-index:2147483646;pointer-events:none;" +
+      `left:${r.left - 5}px;top:${r.top - 5}px;width:${r.width + 10}px;height:${r.height + 10}px;`;
+    const oroot = outline.attachShadow({ mode: "closed" });
+    const ostyle = document.createElement("style");
+    ostyle.textContent =
+      ".o{box-sizing:border-box;width:100%;height:100%;border:2px solid #4f46e5;border-radius:10px;" +
+      "box-shadow:0 0 0 1px #fff,0 0 0 3px rgba(79,70,229,.25)}";
+    const obox = document.createElement("div");
+    obox.className = "o";
+    oroot.append(ostyle, obox);
+
+    // Bar: the full link, then Open, Copy and Dismiss.
     const host = document.createElement("div");
-    host.style.cssText = "position:absolute;z-index:2147483647;";
     host.id = "qr-peek-card";
-    host.dataset.kind = isWebLink(text) ? "link" : "text"; // read by the test runner
+    host.dataset.kind = web ? "link" : "text"; // read by the test runner
     host.dataset.text = text;
+    host.style.cssText = "position:fixed;z-index:2147483647;visibility:hidden;left:0;top:0;";
     const root = host.attachShadow({ mode: "closed" });
     const style = document.createElement("style");
     style.textContent = `
-      .card{font:13px/1.4 system-ui,sans-serif;background:#1e1b4b;color:#fff;
-        border-radius:10px;padding:10px 12px;width:300px;
-        border-top:3px solid #fbbf24;
-        box-shadow:0 4px 16px rgba(0,0,0,.4)}
-      .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-      .label{color:#c7d2fe;font-size:11px;font-weight:600;letter-spacing:.3px}
-      button.x{background:none;padding:0 4px;font-size:18px;line-height:1;color:#9aa0a6}
-      button.x:hover{color:#fff}
-      .link{word-break:break-all;margin-bottom:8px}
-      .row{display:flex;gap:8px}
-      button{font:inherit;border:0;border-radius:6px;padding:5px 11px;cursor:pointer;
-        background:#3730a3;color:#fff}
+      .bar{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-width:300px;max-width:460px;
+        padding:8px 10px 8px 12px;font:13px/1.35 system-ui,sans-serif;background:#1e1b4b;color:#fff;
+        border-left:4px solid #fbbf24;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+      .link{flex:1;min-width:0;word-break:break-all}
+      .tag{display:inline-block;margin-right:6px;padding:0 6px;border-radius:4px;background:#312e81;
+        color:#c7d2fe;font-size:10px;font-weight:700;letter-spacing:.4px;vertical-align:1px}
+      .btns{display:flex;gap:6px;flex:none}
+      button{font:inherit;border:0;border-radius:6px;height:28px;padding:0;cursor:pointer;background:#3730a3;color:#fff}
       button:hover{filter:brightness(1.15)}
-      button.primary{background:#4f46e5}
+      .open{width:56px;background:#4f46e5;font-weight:600}
+      .copy{width:52px}
+      .x{width:30px;font-size:18px;line-height:1;background:transparent;color:#c7d2fe}
     `;
-    const box = document.createElement("div");
-    box.className = "card";
-    const label = document.createElement("div");
-    label.className = "label";
-    label.textContent = isWebLink(text) ? "LINK PREVIEW" : "QR TEXT (NOT A WEB LINK)";
-    const body = document.createElement("div");
-    body.className = "link";
-    body.textContent = text;
-    const row = document.createElement("div");
-    row.className = "row";
-
-    if (isWebLink(text)) {
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const link = document.createElement("div");
+    link.className = "link";
+    if (!web) {
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = "TEXT";
+      link.append(tag);
+    }
+    link.append(text);
+    const btns = document.createElement("div");
+    btns.className = "btns";
+    if (web) {
       const open = document.createElement("button");
-      open.className = "primary";
-      open.textContent = "Open link";
+      open.className = "open";
+      open.textContent = "Open";
+      open.title = "Open link in a new tab";
       open.onclick = () => {
         window.open(toUrl(text), "_blank", "noopener,noreferrer");
         removeCard();
       };
-      row.append(open);
+      btns.append(open);
     }
     const copy = document.createElement("button");
+    copy.className = "copy";
     copy.textContent = "Copy";
     copy.onclick = () => {
       navigator.clipboard.writeText(text).then(() => (copy.textContent = "Copied"));
     };
-    row.append(copy);
-    const head = document.createElement("div");
-    head.className = "head";
     const x = document.createElement("button");
     x.className = "x";
     x.textContent = "×";
-    x.title = "Close";
-    x.setAttribute("aria-label", "Close");
+    x.title = "Dismiss";
+    x.setAttribute("aria-label", "Dismiss");
     x.onclick = removeCard;
-    head.append(label, x);
-    box.append(head, body, row);
-    root.append(style, box);
+    btns.append(copy, x);
+    bar.append(link, btns);
+    root.append(style, bar);
 
     host.addEventListener("mouseenter", cancelHide);
     host.addEventListener("mouseleave", scheduleHide);
 
-    host.style.position = "fixed";
-    host.style.visibility = "hidden";
-    document.documentElement.appendChild(host);
-    card = { host, img };
+    document.documentElement.append(outline, host);
+    card = { host, outline, img };
 
-    // Place the card inside the viewport: below the image, else above it,
+    // Place the bar inside the viewport: below the outline, else above it,
     // else over the bottom of the image.
-    const r = img.getBoundingClientRect();
     const cw = host.offsetWidth;
     const ch = host.offsetHeight;
     const vw = document.documentElement.clientWidth;
     const vh = document.documentElement.clientHeight;
-    const gap = 6;
+    const gap = 8;
     let top;
-    if (r.bottom + gap + ch <= vh) top = r.bottom + gap;
-    else if (r.top - gap - ch >= 0) top = r.top - gap - ch;
+    if (r.bottom + 5 + gap + ch <= vh) top = r.bottom + 5 + gap;
+    else if (r.top - 5 - gap - ch >= 0) top = r.top - 5 - gap - ch;
     else top = Math.min(r.bottom, vh) - ch - 12;
     top = Math.max(8, Math.min(top, vh - ch - 8));
     let left = r.left + r.width / 2 - cw / 2;
@@ -244,4 +262,7 @@
   );
 
   window.addEventListener("scroll", () => card && removeCard(), { passive: true });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && card) removeCard();
+  });
 })();
