@@ -1,4 +1,4 @@
-# Website
+# Website (served from `docs/`)
 
 Static site for Hover QR Link Preview. Plain HTML, CSS and a little JavaScript. No build step.
 
@@ -18,7 +18,7 @@ Static site for Hover QR Link Preview. Plain HTML, CSS and a little JavaScript. 
 ## Run on your computer
 
 ```bash
-cd website && python3 -m http.server 5195
+cd docs && python3 -m http.server 5195
 ```
 
 Open `http://127.0.0.1:5195/`.
@@ -27,7 +27,7 @@ Open `http://127.0.0.1:5195/`.
 
 1. Put this project in a GitHub repository.
 2. Open **Settings**, then **Pages**.
-3. Set the source to the branch, and the folder to `/website` (or copy the files to `/docs` and choose `/docs`).
+3. Set the source to the `main` branch and the `/docs` folder.
 4. Use the page address, for example `https://<user>.github.io/<repo>/privacy.html`, as the privacy policy URL in the store.
 
-Netlify, Cloudflare Pages and Vercel also work. Set the publish folder to `website`.
+Netlify, Cloudflare Pages and Vercel also work. Set the publish folder to `docs`.

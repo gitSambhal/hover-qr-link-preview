@@ -5,7 +5,7 @@ See the link behind a QR code before you open it.
 ## Repository layout
 
 - `extension/`: the Chrome extension. Load this folder in Chrome.
-- `website/`: the static website and privacy policy page.
+- `docs/`: the static website and privacy policy page. GitHub Pages serves this folder.
 - `store-assets/`: Chrome Web Store screenshots, banner, icons, and demo pages.
 - `test-page/`: the manual test page, test server, and automated tests.
 
