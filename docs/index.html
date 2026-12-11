@@ -125,16 +125,20 @@
 <section class="install" id="install">
   <div class="wrap">
     <h2>Add it to Chrome</h2>
-    <p class="lead">It works in Chrome on Windows, macOS and Linux, and in other Chromium browsers.</p>
-    <!-- After publishing, replace this box with a button that links to the Chrome Web Store item. -->
-    <p class="soon"><strong>Chrome Web Store:</strong> coming soon.</p>
-    <h3>Install now from the source files</h3>
+    <p class="lead">The extension is not in the Chrome Web Store yet. Install it from this GitHub repository. It takes about one minute.</p>
+    <!-- After publishing, add a button that links to the Chrome Web Store item. -->
+    <p><a class="btn" href="https://github.com/gitSambhal/hover-qr-link-preview/archive/refs/heads/main.zip">Download the ZIP file</a></p>
     <ol>
-      <li>Download the <code>extension</code> folder.</li>
+      <li>Click <strong>Download the ZIP file</strong>. Unzip the file. Chrome needs the unzipped folder, not the ZIP file.</li>
       <li>Open <code>chrome://extensions</code> in Chrome.</li>
-      <li>Turn on <strong>Developer mode</strong>.</li>
-      <li>Click <strong>Load unpacked</strong> and select the folder.</li>
+      <li>Turn on <strong>Developer mode</strong>. The switch is at the top right.</li>
+      <li>Click <strong>Load unpacked</strong>.</li>
+      <li>Open the unzipped folder <code>hover-qr-link-preview-main</code>. Select the <code>extension</code> folder inside it. Do not select the outer folder.</li>
+      <li>Reload the tabs that are open. Then hold the pointer on a QR code image.</li>
     </ol>
+    <p><strong>Keep the folder.</strong> Chrome reads the extension from it. If you move or delete the folder, the extension stops.</p>
+    <p><strong>To update:</strong> download the ZIP file again. Replace the old folder. Open <code>chrome://extensions</code> and click the reload icon on the extension card.</p>
+    <p>You can use Git instead: <code>git clone https://github.com/gitSambhal/hover-qr-link-preview.git</code>. Then load the <code>extension</code> folder as in step 5.</p>
   </div>
 </section>
 

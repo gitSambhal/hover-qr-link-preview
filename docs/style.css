@@ -97,7 +97,6 @@ section h2 { font-size: clamp(32px, 4.4vw, 50px); font-weight: 800; margin-botto
 .dark .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .dark .btn:hover { background: var(--mark); border-color: var(--mark); }
 
-.soon { border: 2px solid var(--ink); border-radius: 4px; padding: 14px 18px; margin: 0 0 28px; max-width: 520px; }
 code { font: 15px var(--mono); background: var(--soft); padding: 2px 6px; border-radius: 2px; }
 .install ol { padding-left: 22px; }
 .install li { margin-bottom: 8px; }
