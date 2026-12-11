@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { --brand: #4F46E5; --brand-dark: #312E81; --accent: #FBBF24; }
+    body { font: 13px/1.4 system-ui, sans-serif; width: 260px; margin: 0; color: #202124; }
+    header { display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+      background: linear-gradient(135deg, #6366F1, #4338CA); color: #fff; }
+    header img { width: 32px; height: 32px; }
+    header .name { font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+    header .tag { font-size: 11px; opacity: .85; }
+    main { padding: 14px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; }
+    #val { color: var(--brand); }
+    input[type=range] { width: 100%; accent-color: var(--brand); }
+    .row { display: flex; justify-content: space-between; color: #5f6368; font-size: 11px; }
+    .hint { margin-top: 12px; color: #5f6368; font-size: 11px; border-top: 1px solid #eee; padding-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon128.png" alt="">
+    <div>
+      <div class="name">Hover QR Link Preview</div>
+      <div class="tag">See the link before you open it</div>
+    </div>
+  </header>
+  <main>
+    <label for="s">Hover time: <span id="val">3.0</span> s</label>
+    <input id="s" type="range" min="0.5" max="10" step="0.5" value="3">
+    <div class="row"><span>0.5 s</span><span>10 s</span></div>
+    <div class="hint">Hold the pointer on an image with a QR code for this long. A change applies at once.</div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
