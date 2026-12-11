@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hover QR Link Preview test page</title>
+  <style>
+    body { font: 14px/1.4 system-ui, sans-serif; margin: 0; background: #f5f5ff; color: #1e1b4b; }
+    header { background: #4f46e5; color: #fff; padding: 16px 24px; }
+    header h1 { margin: 0 0 4px; font-size: 20px; }
+    main { padding: 20px 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .case { background: #fff; border: 1px solid #c7d2fe; border-radius: 8px; padding: 12px; }
+    .case h3 { margin: 0 0 4px; font-size: 13px; }
+    .case p { margin: 0 0 8px; font-size: 12px; color: #4b5563; }
+    .case .exp { font-family: ui-monospace, monospace; font-size: 11px; color: #4338ca; word-break: break-all; }
+    .case img, .case canvas, .case .bg { display: block; margin: 8px 0; }
+    .limit { border-style: dashed; background: #fffbeb; }
+    h2 { grid-column: 1 / -1; margin: 12px 0 0; font-size: 15px; }
+    .stage { position: relative; width: 200px; height: 200px; }
+    .stage .cover { position: absolute; inset: 0; }
+    .bg { width: 200px; height: 200px; background: url(/img/basic.png) center/contain no-repeat; }
+    iframe { border: 1px solid #c7d2fe; width: 230px; height: 230px; }
+    #pad { height: 120vh; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hover QR Link Preview test page</h1>
+    <div>Hold the pointer on an image for the hover time. Each case shows what must happen. Run <code>node server.js</code> in this folder first.</div>
+  </header>
+  <main>
+
+    <h2>Formats and content</h2>
+    <div class="case"><h3>PNG, https link</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/basic" src="/img/basic.png" width="200" height="200" alt=""><div class="exp">link:https://example.com/basic</div></div>
+    <div class="case"><h3>JPEG</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/basic" src="/img/basic.jpg" width="200" height="200" alt=""><div class="exp">link:https://example.com/basic</div></div>
+    <div class="case"><h3>SVG image</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/svg" src="/img/basic.svg" width="200" height="200" alt=""><div class="exp">link:https://example.com/svg</div></div>
+    <div class="case"><h3>SVG image from another origin</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/svg" src="http://127.0.0.1:5181/img/basic.svg" width="200" height="200" alt=""><div class="exp">link:https://example.com/svg</div></div>
+    <div class="case"><h3>www. link (no scheme)</h3><p>Card with Open link. It opens https.</p>
+      <img data-expect="link:www.example.com/www" src="/img/www.png" width="200" height="200" alt=""><div class="exp">link:www.example.com/www</div></div>
+    <div class="case"><h3>Plain text</h3><p>Card with text. No Open link.</p>
+      <img data-expect="text:Hello, this is plain text" src="/img/text.png" width="200" height="200" alt=""><div class="exp">text (no Open button)</div></div>
+    <div class="case"><h3>javascript: URL</h3><p>Card with text. No Open link. Security check.</p>
+      <img data-expect="text:javascript:alert" src="/img/jsurl.png" width="200" height="200" alt=""><div class="exp">text (no Open button)</div></div>
+    <div class="case"><h3>Very long link</h3><p>Card wraps the text.</p>
+      <img data-expect="link:https://example.com/long?" src="/img/long.png" width="200" height="200" alt=""><div class="exp">link:https://example.com/long?...</div></div>
+    <div class="case"><h3>No QR code</h3><p>Nothing appears.</p>
+      <img data-expect="none" src="/img/noqr.png" width="200" height="200" alt=""><div class="exp">none</div></div>
+
+    <h2>Image quality</h2>
+    <div class="case"><h3>Inverted (white on black)</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/inverted" src="/img/inverted.png" width="200" height="200" alt=""><div class="exp">link:https://example.com/inverted</div></div>
+    <div class="case"><h3>Low contrast</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/lowcontrast" src="/img/lowcontrast.png" width="200" height="200" alt=""><div class="exp">link:https://example.com/lowcontrast</div></div>
+    <div class="case"><h3>Transparent background</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/transparent" src="/img/transparent.png" width="200" height="200" alt="" style="background:#fff"><div class="exp">link:https://example.com/transparent</div></div>
+    <div class="case"><h3>Colored</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/colored" src="/img/colored.png" width="200" height="200" alt=""><div class="exp">link:https://example.com/colored</div></div>
+    <div class="case"><h3>Logo in the center</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/with-logo" src="/img/logo.png" width="200" height="200" alt=""><div class="exp">link:https://example.com/with-logo</div></div>
+    <div class="case"><h3>No quiet zone</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/noquiet" src="/img/noquiet.png" width="200" height="200" alt="" style="background:#fff;padding:0"><div class="exp">link:https://example.com/noquiet</div></div>
+    <div class="case"><h3>Wide banner, noisy background</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/banner" src="/img/banner.png" width="240" height="64" alt=""><div class="exp">link:https://example.com/banner</div></div>
+
+    <h2>Size</h2>
+    <div class="case"><h3>Tiny image (60 px)</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/t" src="/img/tiny.png" width="60" height="60" alt=""><div class="exp">link:https://example.com/t</div></div>
+    <div class="case"><h3>Very large image (3000 px, shown at 200)</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/large" src="/img/large.png" width="200" height="200" alt=""><div class="exp">link:https://example.com/large</div></div>
+    <div class="case"><h3>Below 40 px (too small)</h3><p>Nothing appears.</p>
+      <img data-expect="none" src="/img/basic.png" width="30" height="30" alt=""><div class="exp">none (under the size limit)</div></div>
+
+    <h2>How the image loads</h2>
+    <div class="case"><h3>Cross-origin (other port)</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/cross-origin" src="http://127.0.0.1:5181/img/crossorigin.png" width="200" height="200" alt=""><div class="exp">link:https://example.com/cross-origin</div></div>
+    <div class="case"><h3>data: URL</h3><p>Card with Open link.</p>
+      <img id="dataurl" data-expect="link:https://example.com/basic" width="200" height="200" alt=""><div class="exp">link:https://example.com/basic</div></div>
+    <div class="case"><h3>blob: URL</h3><p>Card with Open link.</p>
+      <img id="bloburl" data-expect="link:https://example.com/basic" width="200" height="200" alt=""><div class="exp">link:https://example.com/basic</div></div>
+    <div class="case"><h3>Cookie-protected image</h3><p>Server returns 403 without the page cookie. Card with Open link.</p>
+      <img id="secret" data-expect="link:https://example.com/cookie-protected" width="200" height="200" alt=""><div class="exp">link:https://example.com/cookie-protected</div></div>
+    <div class="case"><h3>srcset</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/srcset" src="/img/srcset.png" srcset="/img/srcset.png 2x" width="200" height="200" alt=""><div class="exp">link:https://example.com/srcset</div></div>
+    <div class="case"><h3>&lt;picture&gt;</h3><p>Card with Open link.</p>
+      <picture><source srcset="/img/basic.png" type="image/png"><img data-expect="link:https://example.com/basic" src="/img/basic.jpg" width="200" height="200" alt=""></picture><div class="exp">link:https://example.com/basic</div></div>
+    <div class="case"><h3>Lazy loading</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/basic" loading="lazy" src="/img/basic.png" width="200" height="200" alt=""><div class="exp">link:https://example.com/basic</div></div>
+    <div class="case"><h3>Added by script after 1 s</h3><p>Card with Open link.</p>
+      <div id="dyn" style="min-height:200px"></div><div class="exp">link:https://example.com/dynamic-added</div></div>
+    <div class="case"><h3>Image inside a link</h3><p>Card with Open link. The page link must not open.</p>
+      <a href="https://example.com/anchor-target" target="_blank"><img data-expect="link:https://example.com/inside-anchor" src="/img/linked.png" width="200" height="200" alt=""></a><div class="exp">link:https://example.com/inside-anchor</div></div>
+    <div class="case"><h3>Rotated by CSS</h3><p>Card with Open link.</p>
+      <img data-expect="link:https://example.com/css-rotated" src="/img/rotated.png" width="200" height="200" alt="" style="transform:rotate(12deg);margin:24px"><div class="exp">link:https://example.com/css-rotated</div></div>
+    <div class="case"><h3>Inside an iframe</h3><p>Card with Open link.</p>
+      <iframe src="/iframe.html"></iframe><div class="exp">link:https://example.com/in-iframe</div></div>
+    <div class="case"><h3>Inside open shadow DOM</h3><p>Card with Open link.</p>
+      <div id="shadowhost"></div><div class="exp">link:https://example.com/shadow-dom</div></div>
+
+    <h2>Known limits (nothing must appear, and nothing must break)</h2>
+    <div class="case limit"><h3>CSS background image</h3><p>Not an img element.</p>
+      <div class="bg" data-expect="none" id="bgcase"></div><div class="exp">none</div></div>
+    <div class="case limit"><h3>Canvas</h3><p>Not an img element.</p>
+      <canvas id="cv" width="200" height="200" data-expect="none"></canvas><div class="exp">none</div></div>
+    <div class="case limit"><h3>Transparent layer over the image</h3><p>The layer gets the hover.</p>
+      <div class="stage"><img data-expect="none" src="/img/overlay.png" width="200" height="200" alt=""><div class="cover" id="cover"></div></div><div class="exp">none</div></div>
+  </main>
+  <div id="pad"></div>
+  <script>
+    fetch("/set-cookie").then(() => { document.getElementById("secret").src = "/img/secret.png"; });
+    fetch("/img/basic.dataurl.txt").then((r) => r.text()).then((t) => { document.getElementById("dataurl").src = t.trim(); });
+    fetch("/img/basic.png").then((r) => r.blob()).then((b) => { document.getElementById("bloburl").src = URL.createObjectURL(b); });
+    setTimeout(() => {
+      const i = new Image();
+      i.width = 200; i.height = 200; i.alt = "";
+      i.dataset.expect = "link:https://example.com/dynamic-added";
+      i.src = "/img/lazy.png";
+      document.getElementById("dyn").appendChild(i);
+    }, 1000);
+    const host = document.getElementById("shadowhost");
+    const sr = host.attachShadow({ mode: "open" });
+    const si = document.createElement("img");
+    si.width = 200; si.height = 200; si.alt = "";
+    si.dataset.expect = "link:https://example.com/shadow-dom";
+    si.src = "/img/shadow.png";
+    sr.appendChild(si);
+    const cv = document.getElementById("cv").getContext("2d");
+    const ci = new Image();
+    ci.onload = () => cv.drawImage(ci, 0, 0, 200, 200);
+    ci.src = "/img/basic.png";
+  </script>
+</body>
+</html>
