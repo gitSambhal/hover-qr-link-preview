@@ -8,6 +8,7 @@ Static site for Hover QR Link Preview. Plain HTML, CSS and a little JavaScript. 
 - `privacy.html`: privacy policy. Use its address in the Chrome Web Store form.
 - `style.css`, `script.js`: styles and the demo.
 - `img/`: screenshots, icons, banner.
+- `test/`: the manual test page (static copy of `test-page/`). Open `/test/`.
 
 ## Before you publish
 
